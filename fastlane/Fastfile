@@ -49,6 +49,13 @@ def apply_ci_build_number
   )
 end
 
+def signing_xcargs
+  args = ["-allowProvisioningUpdates"]
+  team_id = ENV["APPLE_TEAM_ID"].to_s.strip
+  args << "DEVELOPMENT_TEAM=#{team_id}" unless team_id.empty?
+  args.join(" ")
+end
+
 default_platform(:ios)
 
 platform :ios do
@@ -100,7 +107,7 @@ platform :ios do
       output_directory: "build/dev",
       output_name: "GopeedRemote-dev.ipa",
       clean: true,
-      xcargs: "-allowProvisioningUpdates"
+      xcargs: signing_xcargs
     )
   end
 
@@ -123,7 +130,7 @@ platform :ios do
       output_directory: "build/prod",
       output_name: "GopeedRemote-prod.ipa",
       clean: true,
-      xcargs: "-allowProvisioningUpdates"
+      xcargs: signing_xcargs
     )
   end
 
@@ -139,7 +146,7 @@ platform :ios do
       output_directory: "build/internal",
       output_name: "GopeedRemote-internal.ipa",
       clean: true,
-      xcargs: "-allowProvisioningUpdates"
+      xcargs: signing_xcargs
     )
   end
 

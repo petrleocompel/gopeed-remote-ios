@@ -1,0 +1,80 @@
+---
+title: Gopeed Remote
+description: Native iOS & iPadOS remote controller for your self-hosted Gopeed server.
+template: splash
+hero:
+  title: Gopeed Remote
+  tagline: Native iOS & iPadOS remote controller for your self-hosted Gopeed server.
+  actions:
+    - text: Get Started
+      link: /gopeed-remote-ios/getting-started/connect/
+      icon: right-arrow
+      variant: primary
+    - text: GitHub
+      link: https://github.com/petrleocompel/gopeed-remote-ios
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="screenshot-showcase">
+  <figure>
+    <img
+      src="/gopeed-remote-ios/screenshots/ipad-tasks.png"
+      alt="Gopeed Remote on iPad showing the sidebar, active task list, and task inspector"
+    />
+    <figcaption>iPad split view: sidebar, live task list, and inspector</figcaption>
+  </figure>
+  <div class="screenshot-pair">
+    <figure>
+      <img
+        src="/gopeed-remote-ios/screenshots/iphone-tasks.png"
+        alt="Gopeed Remote on iPhone showing the Tasks tab with live speeds and filters"
+      />
+      <figcaption>iPhone Tasks tab with live speed, ETA, and filters</figcaption>
+    </figure>
+    <figure>
+      <img
+        src="/gopeed-remote-ios/screenshots/iphone-connect.png"
+        alt="Gopeed Remote sign-in screen with Host URL, API Key, and Saved Servers"
+      />
+      <figcaption>Sign in with a host URL and API token</figcaption>
+    </figure>
+  </div>
+</div>
+
+<CardGrid stagger>
+  <Card title="iPhone & iPad Native" icon="laptop">
+    Adaptive `NavigationSplitView` with a two-pane inspector on iPad, and a 4-tab layout on iPhone for Tasks, Extensions, Config, and Server.
+  </Card>
+  <Card title="Secure Remote Sign-In" icon="approve-check">
+    Connect with a host URL and `X-Api-Token`. Tokens stay in the iOS Keychain, and you can save multiple server profiles.
+  </Card>
+  <Card title="Full Task Control" icon="rocket">
+    Live speed and ETA, resolve-before-create with a file picker, batch URLs, BitTorrent peer and seeder stats, and a list built for large queues.
+  </Card>
+  <Card title="Extensions Manager" icon="puzzle">
+    Install from Git, enable or disable extensions, edit dynamic typed settings, and check for updates before upgrading.
+  </Card>
+  <Card title="Lossless Server Config" icon="setting">
+    A fresh GET plus merge keeps remote edits from overwriting server `api` tokens or untouched keys.
+  </Card>
+  <Card title="Zero Telemetry & Open Source" icon="open-book">
+    MIT licensed, no third-party SDKs, and a direct device-to-server connection with no analytics hop.
+  </Card>
+</CardGrid>
+
+## Quick Start
+
+Generate the Xcode project, open it, then connect to your Gopeed server:
+
+```bash
+brew install xcodegen
+xcodegen --spec project.yml
+open GopeedRemote.xcodeproj
+```
+
+In the app, enter a host such as `https://gopeed.example.com:9999`, paste the server API token, tap **Test Connection**, then **Connect**.
+
+Continue with [Connect to Gopeed](/gopeed-remote-ios/getting-started/connect/) or read the [feature guide](/gopeed-remote-ios/guides/features/).

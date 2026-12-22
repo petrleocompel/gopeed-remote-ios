@@ -1,0 +1,60 @@
+:root {
+  --sl-color-accent-low: #123d2a;
+  --sl-color-accent: #38c07d;
+  --sl-color-accent-high: #c8f3dc;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d8f6e6;
+  --sl-color-accent: #2aa86a;
+  --sl-color-accent-high: #145c38;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #163d2c;
+  --sl-color-accent: #4fd68f;
+  --sl-color-accent-high: #d4f8e6;
+}
+
+.screenshot-showcase {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.screenshot-showcase figure {
+  margin: 0;
+}
+
+.screenshot-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+.screenshot-showcase figcaption {
+  margin-top: 0.6rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  text-align: center;
+}
+
+.screenshot-pair {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 50rem) {
+  .screenshot-pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.hero-tagline {
+  max-width: 40rem;
+}

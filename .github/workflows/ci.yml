@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Fastlane syntax
+        run: |
+          ruby -c fastlane/Fastfile
+          ruby -c fastlane/Appfile
+      - name: Install YAML parser
+        run: python3 -m pip install PyYAML==6.0.3
+      - name: Validate resource JSON, YAML and property lists
+        run: |
+          python3 - <<'PY'
+          import json
+          import plistlib
+          from pathlib import Path
+
+          import yaml
+
+          for path in Path("Resources").rglob("*.json"):
+              print(path)
+              json.loads(path.read_bytes())
+          for pattern in ("*.yml", "*.yaml"):
+              for path in Path(".").rglob(pattern):
+                  print(path)
+                  list(yaml.safe_load_all(path.read_bytes()))
+          for path in Path(".").rglob("*.plist"):
+              print(path)
+              plistlib.loads(path.read_bytes())
+          PY
+
+  docs-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - run: npm ci
+      - run: npm run build
