@@ -142,7 +142,7 @@ platform :ios do
         "GopeedRemoteTests",
         "GopeedRemoteUITests/SmokeUITests"
       ],
-      destination: ENV.fetch("FASTLANE_SIMULATOR", "platform=iOS Simulator,name=iPhone 18 Pro")
+      destination: ENV.fetch("FASTLANE_SIMULATOR", "platform=iOS Simulator,name=iPhone 17")
     )
   end
 
