@@ -1,43 +1,99 @@
 # frozen_string_literal: true
 
-# Peelco iOS Fastfile for Gopeed Remote
-# Never hardcode ASC key IDs; use env or gitignored fastlane/AuthKey_<KEY_ID>.p8
+require "shellwords"
+
+# Gopeed Remote Fastfile.
+# Never hardcode ASC key IDs or team IDs; pass via CI variables or local gitignored fastlane/AuthKey_<KEY_ID>.p8.
 #
 # Env:
-#   APP_STORE_CONNECT_KEY_ID / ISSUER_ID / KEY_PATH or KEY (base64)
-#   FASTLANE_RUN_XCODEGEN=1  — run xcodegen before build/screenshots
-#   CHANGELOG — TestFlight notes
-#   VERSION_CODE — CI build number (optional; sets CURRENT_PROJECT_VERSION)
+#   APPLE_TEAM_ID — Apple Developer Team ID (required for signed IPA builds)
+#   APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID
+#   APP_STORE_CONNECT_KEY_PATH / APP_STORE_CONNECT_API_KEY_PATH (path to .p8)
+#   APP_STORE_CONNECT_KEY / APPSTORE_CONNECT_API_KEY (base64-encoded .p8)
+#   KEYCHAIN_PASSWORD — unlocks ~/Library/Keychains/login.keychain-db on headless CI runners
+#   FASTLANE_RUN_XCODEGEN=1 — run xcodegen before build/screenshots
+#   FASTLANE_SIMULATOR — simulator destination for tests
+#   CHANGELOG — TestFlight release notes
+#   VERSION_CODE — CI build number (sets CURRENT_PROJECT_VERSION)
+
+def asc_key_id
+  ENV["APP_STORE_CONNECT_KEY_ID"] || ENV["APP_STORE_CONNECT_API_KEY_ID"]
+end
+
+def asc_issuer_id
+  ENV["APP_STORE_CONNECT_ISSUER_ID"] || ENV["APP_STORE_CONNECT_API_KEY_ISSUER_ID"]
+end
+
+def asc_key_path
+  explicit = ENV["APP_STORE_CONNECT_KEY_PATH"] || ENV["APP_STORE_CONNECT_API_KEY_PATH"]
+  return File.expand_path(explicit) unless explicit.to_s.empty?
+
+  return File.expand_path("AuthKey_#{asc_key_id}.p8", __dir__) unless asc_key_id.to_s.empty?
+
+  Dir.glob(File.expand_path("AuthKey_*.p8", __dir__)).first
+end
+
+def team_id
+  value = ENV["APPLE_TEAM_ID"].to_s.strip
+  value.empty? ? nil : value
+end
+
+# -allowProvisioningUpdates cannot create or fetch profiles without an authenticated
+# account on headless CI runners, so pass the ASC API key directly to xcodebuild.
+def xcode_api_auth_args
+  args = ["-allowProvisioningUpdates"]
+  args << "DEVELOPMENT_TEAM=#{Shellwords.escape(team_id)}" if team_id
+
+  path = asc_key_path
+  if asc_key_id && asc_issuer_id && path && File.exist?(path)
+    args += [
+      "-authenticationKeyID", Shellwords.escape(asc_key_id),
+      "-authenticationKeyIssuerID", Shellwords.escape(asc_issuer_id),
+      "-authenticationKeyPath", Shellwords.escape(path)
+    ]
+  end
+
+  args.join(" ")
+end
+
+def signed_export_options
+  opts = { signingStyle: "automatic" }
+  opts[:teamID] = team_id if team_id
+  opts
+end
+
+def prepare_ci_keychain
+  return unless is_ci && !ENV["KEYCHAIN_PASSWORD"].to_s.empty?
+
+  unlock_keychain(
+    path: File.expand_path("~/Library/Keychains/login.keychain-db"),
+    password: ENV["KEYCHAIN_PASSWORD"]
+  )
+end
 
 def load_asc_api_key
-  key_id = ENV["APP_STORE_CONNECT_KEY_ID"]
-  issuer_id = ENV["APP_STORE_CONNECT_ISSUER_ID"]
+  key_id = asc_key_id
+  issuer_id = asc_issuer_id
+  content = ENV["APP_STORE_CONNECT_KEY"] || ENV["APPSTORE_CONNECT_API_KEY"]
+  path = asc_key_path
 
-  unless key_id.to_s.empty? || issuer_id.to_s.empty?
-    opts = { key_id: key_id, issuer_id: issuer_id, in_house: false }
-    if (path = ENV["APP_STORE_CONNECT_KEY_PATH"])
-      opts[:key_filepath] = File.expand_path(path)
-    elsif (content = ENV["APP_STORE_CONNECT_KEY"])
-      opts[:key_content] = content
-      opts[:is_key_content_base64] = true
-    else
-      local = Dir.glob(File.expand_path("AuthKey_*.p8", __dir__)).first
-      if local
-        opts[:key_filepath] = local
-      else
-        UI.user_error!("Set APP_STORE_CONNECT_KEY_PATH or APP_STORE_CONNECT_KEY (base64), or place AuthKey_*.p8 in fastlane/")
-      end
-    end
-    return app_store_connect_api_key(**opts)
+  unless key_id && issuer_id
+    UI.important("APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID not set. Falling back to interactive auth.")
+    return nil
   end
 
-  local = Dir.glob(File.expand_path("AuthKey_*.p8", __dir__)).first
-  if local
-    UI.user_error!("Set APP_STORE_CONNECT_KEY_ID and APP_STORE_CONNECT_ISSUER_ID when using a local AuthKey_*.p8")
+  opts = { key_id: key_id, issuer_id: issuer_id, in_house: false }
+  if path && File.exist?(path)
+    opts[:key_filepath] = path
+  elsif !content.to_s.empty?
+    opts[:key_content] = content
+    opts[:is_key_content_base64] = true
+  else
+    UI.important("No App Store Connect API key found (APPSTORE_CONNECT_API_KEY or #{path}). Falling back to interactive auth.")
+    return nil
   end
 
-  UI.important("No App Store Connect API key configured. Falling back to interactive auth.")
-  nil
+  app_store_connect_api_key(**opts)
 end
 
 def apply_ci_build_number
@@ -49,11 +105,10 @@ def apply_ci_build_number
   )
 end
 
-def signing_xcargs
-  args = ["-allowProvisioningUpdates"]
-  team_id = ENV["APPLE_TEAM_ID"].to_s.strip
-  args << "DEVELOPMENT_TEAM=#{team_id}" unless team_id.empty?
-  args.join(" ")
+def sh_at_root(*args, **kwargs)
+  Dir.chdir(File.expand_path("..", __dir__)) do
+    sh(*args, **kwargs)
+  end
 end
 
 default_platform(:ios)
@@ -65,23 +120,19 @@ platform :ios do
 
   desc "Regenerate Xcode project with XcodeGen"
   lane :generate_project do
-    Dir.chdir(File.expand_path("..", __dir__)) do
-      sh("xcodegen", "--spec", "project.yml")
-    end
+    sh_at_root("xcodegen", "--spec", "project.yml")
   end
 
   desc "Run SwiftLint if installed"
   lane :lint do
-    Dir.chdir(File.expand_path("..", __dir__)) do
-      if system("command -v swiftlint > /dev/null 2>&1")
-        sh("swiftlint", "lint", "--strict")
-      else
-        UI.important("SwiftLint not installed; skipping lint.")
-      end
+    if system("command -v swiftlint > /dev/null 2>&1")
+      sh_at_root("swiftlint", "lint", "--strict")
+    else
+      UI.important("SwiftLint not installed; skipping lint.")
     end
   end
 
-  desc "Run tests on simulator"
+  desc "Run unit and smoke UI tests on simulator"
   lane :test_dev do
     run_tests(
       scheme: "GopeedRemote",
@@ -95,7 +146,7 @@ platform :ios do
     )
   end
 
-  desc "Build Debug development IPA"
+  desc "Verify Debug compilation for iOS Simulator (no signing required)"
   lane :build_dev do
     generate_project if ENV["FASTLANE_RUN_XCODEGEN"] == "1"
     apply_ci_build_number
@@ -103,15 +154,15 @@ platform :ios do
       project: "GopeedRemote.xcodeproj",
       scheme: "GopeedRemote",
       configuration: "Debug",
-      export_method: "development",
+      skip_package_ipa: true,
+      destination: "generic/platform=iOS Simulator",
       output_directory: "build/dev",
-      output_name: "GopeedRemote-dev.ipa",
       clean: true,
-      xcargs: signing_xcargs
+      xcargs: "CODE_SIGNING_ALLOWED=NO"
     )
   end
 
-  desc "CI validation: lint + test + dev build"
+  desc "CI validation: lint + test + simulator debug compile"
   lane :dev do
     lint
     test_dev
@@ -120,6 +171,7 @@ platform :ios do
 
   desc "Build Release IPA for App Store / TestFlight"
   lane :build do
+    prepare_ci_keychain
     generate_project if ENV["FASTLANE_RUN_XCODEGEN"] == "1"
     apply_ci_build_number
     gym(
@@ -130,12 +182,14 @@ platform :ios do
       output_directory: "build/prod",
       output_name: "GopeedRemote-prod.ipa",
       clean: true,
-      xcargs: signing_xcargs
+      xcargs: xcode_api_auth_args,
+      export_options: signed_export_options
     )
   end
 
   desc "Build Release ad-hoc IPA for internal distribution"
   lane :build_internal do
+    prepare_ci_keychain
     generate_project if ENV["FASTLANE_RUN_XCODEGEN"] == "1"
     apply_ci_build_number
     gym(
@@ -146,7 +200,8 @@ platform :ios do
       output_directory: "build/internal",
       output_name: "GopeedRemote-internal.ipa",
       clean: true,
-      xcargs: signing_xcargs
+      xcargs: xcode_api_auth_args,
+      export_options: signed_export_options
     )
   end
 
@@ -187,7 +242,7 @@ platform :ios do
   desc "Capture App Store screenshots, then flatten alpha"
   lane :screenshots do
     generate_project if ENV["FASTLANE_RUN_XCODEGEN"] == "1"
-    capture_screenshots
+    capture_screenshots(only_testing: ["GopeedRemoteUITests/ScreenshotsUITests"])
     flatten_screenshots
   end
 

@@ -1,17 +1,35 @@
-# Peelco iOS GitLab CI for Gopeed Remote
-# Runner tag: macos. Set CI variables: APP_IDENTIFIER, APPLE_TEAM_ID,
-# APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY (base64).
+# Gopeed Remote — GitLab CI (private macOS runner pipeline: validate, TestFlight, App Store assets).
+# Public checks, releases, and GitHub Pages docs run in .github/workflows instead.
+#
+# Runner tag: macos.
+# Inherited mobile-apps group variable:
+#   APPSTORE_CONNECT_API_KEY       base64-encoded App Store Connect .p8 key (masked)
+# Project CI variables (configure in GitLab -> Settings -> CI/CD -> Variables):
+#   APPLE_TEAM_ID                  Apple Developer Team ID
+#   APP_STORE_CONNECT_KEY_ID       App Store Connect API Key ID (masked)
+#   APP_STORE_CONNECT_ISSUER_ID    App Store Connect Issuer ID (masked)
+# Optional:
+#   APP_IDENTIFIER                 Bundle ID override (default: cz.peelco.gopeed-remote)
+#   FASTLANE_SIMULATOR             Simulator destination for tests
 
 stages:
   - validate
   - build
   - distribute
+  - publish
 
 variables:
   LC_ALL: "en_US.UTF-8"
   LANG: "en_US.UTF-8"
   APP_IDENTIFIER: "cz.peelco.gopeed-remote"
   FASTLANE_RUN_XCODEGEN: "1"
+  FASTLANE_SKIP_UPDATE_CHECK: "1"
+  FASTLANE_HIDE_CHANGELOG: "1"
+  # Cold -showBuildSettings after xcodegen takes ~20-30s; fastlane defaults to 3s x 4 retries.
+  FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: "120"
+  FASTLANE_XCODEBUILD_SETTINGS_RETRIES: "5"
+  # Decoded outside the repo directory so artifacts can never capture the .p8 key.
+  ASC_KEY_FILE: "/tmp/AuthKey_${CI_JOB_ID}.p8"
 
 default:
   tags:
@@ -19,7 +37,14 @@ default:
   before_script:
     - export VERSION_CODE=$CI_PIPELINE_IID && echo "VERSION_CODE=$VERSION_CODE"
     - xcodegen --spec project.yml
-    - bundle install --path vendor/bundle
+    - bundle config set --local path 'vendor/bundle'
+    - bundle install
+  cache:
+    key:
+      files:
+        - Gemfile
+    paths:
+      - vendor/bundle
 
 ios_validate:
   stage: validate
@@ -31,7 +56,6 @@ ios_validate:
   artifacts:
     when: always
     paths:
-      - build/dev
       - fastlane/report.xml
       - fastlane/test_output
       - DerivedData/Logs/Test
@@ -40,27 +64,56 @@ ios_validate:
 ios_internal_release:
   stage: distribute
   script:
+    - echo "$APPSTORE_CONNECT_API_KEY" | base64 -d > "$ASC_KEY_FILE"
+    - export APP_STORE_CONNECT_API_KEY_PATH="$ASC_KEY_FILE"
     - bundle exec fastlane internal
+  after_script:
+    - rm -f "$ASC_KEY_FILE"
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $APPSTORE_CONNECT_API_KEY && $APP_STORE_CONNECT_KEY_ID && $APP_STORE_CONNECT_ISSUER_ID'
   artifacts:
     when: always
     paths:
       - build/internal
       - fastlane/report.xml
-      - fastlane/test_output
     expire_in: 7 days
 
 ios_testflight_release:
   stage: distribute
   script:
+    - echo "$APPSTORE_CONNECT_API_KEY" | base64 -d > "$ASC_KEY_FILE"
+    - export APP_STORE_CONNECT_API_KEY_PATH="$ASC_KEY_FILE"
     - bundle exec fastlane testflight
+  after_script:
+    - rm -f "$ASC_KEY_FILE"
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $APPSTORE_CONNECT_API_KEY && $APP_STORE_CONNECT_KEY_ID && $APP_STORE_CONNECT_ISSUER_ID'
   artifacts:
     when: always
     paths:
       - build/prod
       - fastlane/report.xml
-      - fastlane/test_output
+    expire_in: 14 days
+
+ios_store_assets:
+  stage: publish
+  variables:
+    IPHONE_65_NAME: "iPhone 18 Pro Max"
+    IPAD_13_NAME: "iPad Pro 13-inch (M5)"
+  script:
+    - echo "$APPSTORE_CONNECT_API_KEY" | base64 -d > "$ASC_KEY_FILE"
+    - export APP_STORE_CONNECT_API_KEY_PATH="$ASC_KEY_FILE"
+    - bundle exec fastlane store_assets
+  after_script:
+    - rm -f "$ASC_KEY_FILE"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $APPSTORE_CONNECT_API_KEY && $APP_STORE_CONNECT_KEY_ID && $APP_STORE_CONNECT_ISSUER_ID'
+      when: manual
+      allow_failure: false
+  artifacts:
+    when: always
+    paths:
+      - fastlane/screenshots
+      - fastlane/metadata
+      - fastlane/report.xml
     expire_in: 14 days
