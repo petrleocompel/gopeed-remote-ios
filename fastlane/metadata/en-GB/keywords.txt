@@ -1,0 +1,1 @@
+gopeed,remote,download manager,torrent,nas,homelab,self-hosted,control

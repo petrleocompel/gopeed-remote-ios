@@ -1,0 +1,788 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01949F27C79DB139230E2B56 /* ExtensionDetailSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = D42C5AF5CD34C76CD8B14789 /* ExtensionDetailSections.swift */; };
+		0726B8B3094DDF9633B238FD /* MockGopeedFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A73781BEDE9C5159BA64F16 /* MockGopeedFixtures.swift */; };
+		0A83F2F2ECF61BCBC916A427 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFC944F8F642BD4E51086D5 /* SmokeUITests.swift */; };
+		1BCC8A495A35FAD4C9A7E473 /* GopeedAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9ABA2158732D377177225E4 /* GopeedAPIClient.swift */; };
+		1DC5AC4D8CA02D29A5093429 /* AppSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B05DD3C26C9829D2623D85 /* AppSession.swift */; };
+		1F091A14027E0933F4C8810E /* ServerProfileStoreAndSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E706C39496193D3729547D0 /* ServerProfileStoreAndSessionTests.swift */; };
+		20527132C155C40840AB0FEE /* TaskDetailSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8094DE5B7AE68ECD4A67180 /* TaskDetailSections.swift */; };
+		2154F1CB94D62E8079BD5B7D /* TaskListChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89B950E52DA25952D40733F1 /* TaskListChrome.swift */; };
+		243DF1D3E37905CE7D905C0C /* AppSession+Operations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F7FDA5D5464948C0A4EBED /* AppSession+Operations.swift */; };
+		297A2B93A762D97C00475B44 /* ServerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A555A23D543B4409D12A3BE /* ServerProfile.swift */; };
+		29B4CEC61CDA3B0A63A369E8 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3188E195250E1BE01BAEC02B /* TaskDetailView.swift */; };
+		2D5FC78A45D156C805F8D343 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEADF74F6FCF11FB326F7EEB /* Formatters.swift */; };
+		2E68F5C29537F7F57023192A /* TasksListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7C072EB5674653809634AA /* TasksListView.swift */; };
+		2EE6468A658EBFE7B7742F09 /* ScreenshotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 817BCFA07F287222A1456472 /* ScreenshotsUITests.swift */; };
+		482B43D4F1B54EED13E82285 /* ExtensionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF19C4E8C357F17350DDA55B /* ExtensionDetailView.swift */; };
+		483E28D638371B21B54C104D /* GopeedRemoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D8A25735551E213A731C2D /* GopeedRemoteApp.swift */; };
+		49D14F63FA2B1974E808D61F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0BFDE833DA278DC6D8B9896D /* Assets.xcassets */; };
+		69409825BA9F13D114B41BD7 /* GopeedDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDFD500D3015825FAB0824C2 /* GopeedDateParser.swift */; };
+		6E4F43495A2F73F8B244C299 /* ConnectionBrandHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA11B19CCBC358CF90B8E058 /* ConnectionBrandHeader.swift */; };
+		70AA82A4AEAA1FBD18AF75C8 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C525F1255A6C4EDF36E4009 /* AppEnvironment.swift */; };
+		73FA8FEED25F52BB4A660772 /* GopeedModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCC795667E8AD2FB3F59D82 /* GopeedModelsTests.swift */; };
+		74073BC8E8A956135E78B20C /* ServerProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 309DB4CE2C5244CDFDC7A0B2 /* ServerProfileStore.swift */; };
+		7517758664A7A5EF16DFC81A /* GopeedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA36CABAD9A35948288CF68 /* GopeedModels.swift */; };
+		78D7ABC03FFB9B67EC03CD91 /* ConnectionFormCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EFA8BC5C691EE0DFC924AD /* ConnectionFormCard.swift */; };
+		791168B74D59F985ECD4E699 /* PatchTaskSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B37CC517B40DC806B115C0BF /* PatchTaskSheet.swift */; };
+		8375E097860B8A37C8270786 /* ExtensionSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBAE22F8146AC214FE18AB9 /* ExtensionSettingsSection.swift */; };
+		871B910652633C52F113FD7B /* GopeedAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E32F5EBD51F195D781128D49 /* GopeedAPIClientTests.swift */; };
+		8A6382527D3D517D1F8FEF94 /* SavedServersCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3088BC39CC82054CBAF69542 /* SavedServersCard.swift */; };
+		8AB1D3BD6B1E40B957FA8589 /* ExtensionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FFBA1C409294EAD6450D76 /* ExtensionsView.swift */; };
+		8B44C5037D9AD0125C4F4EF3 /* ServerConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764AEDB7EB25C3516B60F0C0 /* ServerConnectionView.swift */; };
+		8D650D983357FC4893E8BC2D /* TaskListRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AE73F854468213D9ED73D2 /* TaskListRows.swift */; };
+		8F5D4C0025E1CEE1B2BEE8E6 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3901A074282B83F213128081 /* SnapshotHelper.swift */; };
+		915C892C4CFAC7733F653EB5 /* ServerInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098C6462237F6294521710B1 /* ServerInfoView.swift */; };
+		923DE938D9A734BBAD1F4A0B /* MockGopeedAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75DC7377A12019CA19FFBCF /* MockGopeedAPIClient.swift */; };
+		95963109C03DDB47AF451BD6 /* GopeedAPIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A8C6E25A713BED1EA13B7D3 /* GopeedAPIError.swift */; };
+		9C5ABAB199AC965423D2C45A /* ServerConfigView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A83FE291E9A8E82EB9D7CEC /* ServerConfigView.swift */; };
+		9C635C236A91F221A950D679 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75354F45ED8064BFF2B8AF88 /* JSONValue.swift */; };
+		A6ABF0BC5EA67431E9595B2A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C61EFBB8C1D1F8EFC537D16 /* RootView.swift */; };
+		AF50CEC3497CB0FA238E5E26 /* ServerConfigSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60ACD83B0EC9C687A0798CF /* ServerConfigSections.swift */; };
+		AF6121A1606D8CDE5E6265EF /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD89BE29B5C1F42E73DADDA1 /* KeychainStore.swift */; };
+		BE94EE6D6EB83A45C8866D01 /* AddTaskSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 611560E4AB091F72F9E34DDB /* AddTaskSheet.swift */; };
+		CA89C52E8BB37E400BCD182A /* TaskUIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD03253804980AB6C047ED00 /* TaskUIHelpers.swift */; };
+		CB02FDF13633DE0EE908711C /* AppSessionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08571DB0F95C9AC5412362F3 /* AppSessionModels.swift */; };
+		E9148D3C9F5EE808D8FE2A85 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3493B340707BE964E09EC0BB /* TaskRowView.swift */; };
+		EEFF16BF46C888C804F5BCA0 /* AddTaskFormSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DF1E1F9FD67D6599B793558 /* AddTaskFormSections.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1CA6BB52FEF3CE8B11A75737 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 53BE38CDB6E1BAAC50B2C157 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0F7E663D26021A014C285E8;
+			remoteInfo = GopeedRemote;
+		};
+		C518C4B06F313C70F1DA2F17 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 53BE38CDB6E1BAAC50B2C157 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0F7E663D26021A014C285E8;
+			remoteInfo = GopeedRemote;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08571DB0F95C9AC5412362F3 /* AppSessionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionModels.swift; sourceTree = "<group>"; };
+		096961A5009B8A0F9827BA11 /* GopeedRemote.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GopeedRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		098C6462237F6294521710B1 /* ServerInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerInfoView.swift; sourceTree = "<group>"; };
+		0B7C072EB5674653809634AA /* TasksListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksListView.swift; sourceTree = "<group>"; };
+		0BFDE833DA278DC6D8B9896D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1BA36CABAD9A35948288CF68 /* GopeedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedModels.swift; sourceTree = "<group>"; };
+		1BBAE22F8146AC214FE18AB9 /* ExtensionSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionSettingsSection.swift; sourceTree = "<group>"; };
+		2C525F1255A6C4EDF36E4009 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		2CFC944F8F642BD4E51086D5 /* SmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeUITests.swift; sourceTree = "<group>"; };
+		3088BC39CC82054CBAF69542 /* SavedServersCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedServersCard.swift; sourceTree = "<group>"; };
+		309DB4CE2C5244CDFDC7A0B2 /* ServerProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileStore.swift; sourceTree = "<group>"; };
+		3188E195250E1BE01BAEC02B /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
+		3493B340707BE964E09EC0BB /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
+		3901A074282B83F213128081 /* SnapshotHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
+		3BCC795667E8AD2FB3F59D82 /* GopeedModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedModelsTests.swift; sourceTree = "<group>"; };
+		4A555A23D543B4409D12A3BE /* ServerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfile.swift; sourceTree = "<group>"; };
+		4E706C39496193D3729547D0 /* ServerProfileStoreAndSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfileStoreAndSessionTests.swift; sourceTree = "<group>"; };
+		611560E4AB091F72F9E34DDB /* AddTaskSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskSheet.swift; sourceTree = "<group>"; };
+		6A73781BEDE9C5159BA64F16 /* MockGopeedFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockGopeedFixtures.swift; sourceTree = "<group>"; };
+		6A8C6E25A713BED1EA13B7D3 /* GopeedAPIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedAPIError.swift; sourceTree = "<group>"; };
+		6C61EFBB8C1D1F8EFC537D16 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		75354F45ED8064BFF2B8AF88 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		764AEDB7EB25C3516B60F0C0 /* ServerConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConnectionView.swift; sourceTree = "<group>"; };
+		76EFA8BC5C691EE0DFC924AD /* ConnectionFormCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionFormCard.swift; sourceTree = "<group>"; };
+		7A83FE291E9A8E82EB9D7CEC /* ServerConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigView.swift; sourceTree = "<group>"; };
+		817BCFA07F287222A1456472 /* ScreenshotsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotsUITests.swift; sourceTree = "<group>"; };
+		81F7FDA5D5464948C0A4EBED /* AppSession+Operations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppSession+Operations.swift"; sourceTree = "<group>"; };
+		89B950E52DA25952D40733F1 /* TaskListChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListChrome.swift; sourceTree = "<group>"; };
+		8B5AD6E5E57FD02E630D81FB /* GopeedRemoteUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GopeedRemoteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		95AE73F854468213D9ED73D2 /* TaskListRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListRows.swift; sourceTree = "<group>"; };
+		97D8A25735551E213A731C2D /* GopeedRemoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedRemoteApp.swift; sourceTree = "<group>"; };
+		994554BFDD8638045C36805A /* GopeedRemoteTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GopeedRemoteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9DF1E1F9FD67D6599B793558 /* AddTaskFormSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskFormSections.swift; sourceTree = "<group>"; };
+		AF19C4E8C357F17350DDA55B /* ExtensionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDetailView.swift; sourceTree = "<group>"; };
+		B37CC517B40DC806B115C0BF /* PatchTaskSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatchTaskSheet.swift; sourceTree = "<group>"; };
+		B5FFBA1C409294EAD6450D76 /* ExtensionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionsView.swift; sourceTree = "<group>"; };
+		B75DC7377A12019CA19FFBCF /* MockGopeedAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockGopeedAPIClient.swift; sourceTree = "<group>"; };
+		B8094DE5B7AE68ECD4A67180 /* TaskDetailSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailSections.swift; sourceTree = "<group>"; };
+		C5B05DD3C26C9829D2623D85 /* AppSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSession.swift; sourceTree = "<group>"; };
+		C9ABA2158732D377177225E4 /* GopeedAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedAPIClient.swift; sourceTree = "<group>"; };
+		CDFD500D3015825FAB0824C2 /* GopeedDateParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedDateParser.swift; sourceTree = "<group>"; };
+		CEADF74F6FCF11FB326F7EEB /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		D42C5AF5CD34C76CD8B14789 /* ExtensionDetailSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDetailSections.swift; sourceTree = "<group>"; };
+		DD03253804980AB6C047ED00 /* TaskUIHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskUIHelpers.swift; sourceTree = "<group>"; };
+		DD89BE29B5C1F42E73DADDA1 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		E32F5EBD51F195D781128D49 /* GopeedAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GopeedAPIClientTests.swift; sourceTree = "<group>"; };
+		E60ACD83B0EC9C687A0798CF /* ServerConfigSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConfigSections.swift; sourceTree = "<group>"; };
+		FA11B19CCBC358CF90B8E058 /* ConnectionBrandHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionBrandHeader.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0A525397B3F46B06ACF1738E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2C525F1255A6C4EDF36E4009 /* AppEnvironment.swift */,
+				C5B05DD3C26C9829D2623D85 /* AppSession.swift */,
+				81F7FDA5D5464948C0A4EBED /* AppSession+Operations.swift */,
+				08571DB0F95C9AC5412362F3 /* AppSessionModels.swift */,
+				97D8A25735551E213A731C2D /* GopeedRemoteApp.swift */,
+				6C61EFBB8C1D1F8EFC537D16 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0FB5890B41BD62BC62C0624D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				096961A5009B8A0F9827BA11 /* GopeedRemote.app */,
+				994554BFDD8638045C36805A /* GopeedRemoteTests.xctest */,
+				8B5AD6E5E57FD02E630D81FB /* GopeedRemoteUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1311125C282A020A7F3BF801 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				F1E6B1DC82015142F7BDE2D9 /* AddTask */,
+				DB4A98CCA450B879A0A1E994 /* Config */,
+				A8AB6B25CFBF6CDAFE2EB122 /* Connection */,
+				7628D4A0E35F2CD458D94F39 /* Extensions */,
+				326B22A427BF0393C9BCAB9D /* Server */,
+				1B62C530AF1F70F8D96D2882 /* Tasks */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		1B62C530AF1F70F8D96D2882 /* Tasks */ = {
+			isa = PBXGroup;
+			children = (
+				B37CC517B40DC806B115C0BF /* PatchTaskSheet.swift */,
+				B8094DE5B7AE68ECD4A67180 /* TaskDetailSections.swift */,
+				3188E195250E1BE01BAEC02B /* TaskDetailView.swift */,
+				89B950E52DA25952D40733F1 /* TaskListChrome.swift */,
+				95AE73F854468213D9ED73D2 /* TaskListRows.swift */,
+				3493B340707BE964E09EC0BB /* TaskRowView.swift */,
+				0B7C072EB5674653809634AA /* TasksListView.swift */,
+				DD03253804980AB6C047ED00 /* TaskUIHelpers.swift */,
+			);
+			path = Tasks;
+			sourceTree = "<group>";
+		};
+		326B22A427BF0393C9BCAB9D /* Server */ = {
+			isa = PBXGroup;
+			children = (
+				098C6462237F6294521710B1 /* ServerInfoView.swift */,
+			);
+			path = Server;
+			sourceTree = "<group>";
+		};
+		366B80B902FBEDE71FD37068 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				C9ABA2158732D377177225E4 /* GopeedAPIClient.swift */,
+				6A8C6E25A713BED1EA13B7D3 /* GopeedAPIError.swift */,
+				B75DC7377A12019CA19FFBCF /* MockGopeedAPIClient.swift */,
+				6A73781BEDE9C5159BA64F16 /* MockGopeedFixtures.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		551C70090A4B3B72240F27B7 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				CEADF74F6FCF11FB326F7EEB /* Formatters.swift */,
+				CDFD500D3015825FAB0824C2 /* GopeedDateParser.swift */,
+				1BA36CABAD9A35948288CF68 /* GopeedModels.swift */,
+				75354F45ED8064BFF2B8AF88 /* JSONValue.swift */,
+				DD89BE29B5C1F42E73DADDA1 /* KeychainStore.swift */,
+				4A555A23D543B4409D12A3BE /* ServerProfile.swift */,
+				309DB4CE2C5244CDFDC7A0B2 /* ServerProfileStore.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		71391CEF3DD7B81C57F6DA2E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0BFDE833DA278DC6D8B9896D /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7628D4A0E35F2CD458D94F39 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				D42C5AF5CD34C76CD8B14789 /* ExtensionDetailSections.swift */,
+				AF19C4E8C357F17350DDA55B /* ExtensionDetailView.swift */,
+				1BBAE22F8146AC214FE18AB9 /* ExtensionSettingsSection.swift */,
+				B5FFBA1C409294EAD6450D76 /* ExtensionsView.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		A8AB6B25CFBF6CDAFE2EB122 /* Connection */ = {
+			isa = PBXGroup;
+			children = (
+				FA11B19CCBC358CF90B8E058 /* ConnectionBrandHeader.swift */,
+				76EFA8BC5C691EE0DFC924AD /* ConnectionFormCard.swift */,
+				3088BC39CC82054CBAF69542 /* SavedServersCard.swift */,
+				764AEDB7EB25C3516B60F0C0 /* ServerConnectionView.swift */,
+			);
+			path = Connection;
+			sourceTree = "<group>";
+		};
+		C0764A42C4AECCCE8E5317C2 /* GopeedRemoteTests */ = {
+			isa = PBXGroup;
+			children = (
+				E32F5EBD51F195D781128D49 /* GopeedAPIClientTests.swift */,
+				3BCC795667E8AD2FB3F59D82 /* GopeedModelsTests.swift */,
+				4E706C39496193D3729547D0 /* ServerProfileStoreAndSessionTests.swift */,
+			);
+			path = GopeedRemoteTests;
+			sourceTree = "<group>";
+		};
+		D87EA10A59BD0A47A539789D = {
+			isa = PBXGroup;
+			children = (
+				0A525397B3F46B06ACF1738E /* App */,
+				551C70090A4B3B72240F27B7 /* Domain */,
+				1311125C282A020A7F3BF801 /* Features */,
+				C0764A42C4AECCCE8E5317C2 /* GopeedRemoteTests */,
+				366B80B902FBEDE71FD37068 /* Networking */,
+				71391CEF3DD7B81C57F6DA2E /* Resources */,
+				FA04A02EDDDAC69DB1A27BB1 /* UITests */,
+				0FB5890B41BD62BC62C0624D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DB4A98CCA450B879A0A1E994 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E60ACD83B0EC9C687A0798CF /* ServerConfigSections.swift */,
+				7A83FE291E9A8E82EB9D7CEC /* ServerConfigView.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		F1E6B1DC82015142F7BDE2D9 /* AddTask */ = {
+			isa = PBXGroup;
+			children = (
+				9DF1E1F9FD67D6599B793558 /* AddTaskFormSections.swift */,
+				611560E4AB091F72F9E34DDB /* AddTaskSheet.swift */,
+			);
+			path = AddTask;
+			sourceTree = "<group>";
+		};
+		FA04A02EDDDAC69DB1A27BB1 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				817BCFA07F287222A1456472 /* ScreenshotsUITests.swift */,
+				2CFC944F8F642BD4E51086D5 /* SmokeUITests.swift */,
+				3901A074282B83F213128081 /* SnapshotHelper.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8758A2E7BC8C9617068D66B6 /* GopeedRemoteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90AB8850B25967A9E651E037 /* Build configuration list for PBXNativeTarget "GopeedRemoteTests" */;
+			buildPhases = (
+				996BED5CC812E3387677F8B0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AE694C80000B5FC0BFC937AD /* PBXTargetDependency */,
+			);
+			name = GopeedRemoteTests;
+			packageProductDependencies = (
+			);
+			productName = GopeedRemoteTests;
+			productReference = 994554BFDD8638045C36805A /* GopeedRemoteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C0F7E663D26021A014C285E8 /* GopeedRemote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABB3AD9F4D78CCCC0F2BF685 /* Build configuration list for PBXNativeTarget "GopeedRemote" */;
+			buildPhases = (
+				2B455CE5DB80ABF2F282D5D9 /* Sources */,
+				A3FA1631E21D53DB384F8542 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GopeedRemote;
+			packageProductDependencies = (
+			);
+			productName = GopeedRemote;
+			productReference = 096961A5009B8A0F9827BA11 /* GopeedRemote.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F8BCDD315C792EC3B01A50A5 /* GopeedRemoteUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE8E9FC527AC1237285B1558 /* Build configuration list for PBXNativeTarget "GopeedRemoteUITests" */;
+			buildPhases = (
+				2EE89789A8D94B8D2FD2A29A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				20DA3EE75ABA0C61AB02F773 /* PBXTargetDependency */,
+			);
+			name = GopeedRemoteUITests;
+			packageProductDependencies = (
+			);
+			productName = GopeedRemoteUITests;
+			productReference = 8B5AD6E5E57FD02E630D81FB /* GopeedRemoteUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		53BE38CDB6E1BAAC50B2C157 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					8758A2E7BC8C9617068D66B6 = {
+						DevelopmentTeam = YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+					};
+					C0F7E663D26021A014C285E8 = {
+						DevelopmentTeam = YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+					};
+					F8BCDD315C792EC3B01A50A5 = {
+						DevelopmentTeam = YOUR_TEAM_ID;
+						ProvisioningStyle = Automatic;
+						TestTargetID = C0F7E663D26021A014C285E8;
+					};
+				};
+			};
+			buildConfigurationList = CB5A6A82AF57B58852A60FFA /* Build configuration list for PBXProject "GopeedRemote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D87EA10A59BD0A47A539789D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0FB5890B41BD62BC62C0624D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0F7E663D26021A014C285E8 /* GopeedRemote */,
+				8758A2E7BC8C9617068D66B6 /* GopeedRemoteTests */,
+				F8BCDD315C792EC3B01A50A5 /* GopeedRemoteUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A3FA1631E21D53DB384F8542 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49D14F63FA2B1974E808D61F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2B455CE5DB80ABF2F282D5D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EEFF16BF46C888C804F5BCA0 /* AddTaskFormSections.swift in Sources */,
+				BE94EE6D6EB83A45C8866D01 /* AddTaskSheet.swift in Sources */,
+				70AA82A4AEAA1FBD18AF75C8 /* AppEnvironment.swift in Sources */,
+				243DF1D3E37905CE7D905C0C /* AppSession+Operations.swift in Sources */,
+				1DC5AC4D8CA02D29A5093429 /* AppSession.swift in Sources */,
+				CB02FDF13633DE0EE908711C /* AppSessionModels.swift in Sources */,
+				6E4F43495A2F73F8B244C299 /* ConnectionBrandHeader.swift in Sources */,
+				78D7ABC03FFB9B67EC03CD91 /* ConnectionFormCard.swift in Sources */,
+				01949F27C79DB139230E2B56 /* ExtensionDetailSections.swift in Sources */,
+				482B43D4F1B54EED13E82285 /* ExtensionDetailView.swift in Sources */,
+				8375E097860B8A37C8270786 /* ExtensionSettingsSection.swift in Sources */,
+				8AB1D3BD6B1E40B957FA8589 /* ExtensionsView.swift in Sources */,
+				2D5FC78A45D156C805F8D343 /* Formatters.swift in Sources */,
+				1BCC8A495A35FAD4C9A7E473 /* GopeedAPIClient.swift in Sources */,
+				95963109C03DDB47AF451BD6 /* GopeedAPIError.swift in Sources */,
+				69409825BA9F13D114B41BD7 /* GopeedDateParser.swift in Sources */,
+				7517758664A7A5EF16DFC81A /* GopeedModels.swift in Sources */,
+				483E28D638371B21B54C104D /* GopeedRemoteApp.swift in Sources */,
+				9C635C236A91F221A950D679 /* JSONValue.swift in Sources */,
+				AF6121A1606D8CDE5E6265EF /* KeychainStore.swift in Sources */,
+				923DE938D9A734BBAD1F4A0B /* MockGopeedAPIClient.swift in Sources */,
+				0726B8B3094DDF9633B238FD /* MockGopeedFixtures.swift in Sources */,
+				791168B74D59F985ECD4E699 /* PatchTaskSheet.swift in Sources */,
+				A6ABF0BC5EA67431E9595B2A /* RootView.swift in Sources */,
+				8A6382527D3D517D1F8FEF94 /* SavedServersCard.swift in Sources */,
+				AF50CEC3497CB0FA238E5E26 /* ServerConfigSections.swift in Sources */,
+				9C5ABAB199AC965423D2C45A /* ServerConfigView.swift in Sources */,
+				8B44C5037D9AD0125C4F4EF3 /* ServerConnectionView.swift in Sources */,
+				915C892C4CFAC7733F653EB5 /* ServerInfoView.swift in Sources */,
+				297A2B93A762D97C00475B44 /* ServerProfile.swift in Sources */,
+				74073BC8E8A956135E78B20C /* ServerProfileStore.swift in Sources */,
+				20527132C155C40840AB0FEE /* TaskDetailSections.swift in Sources */,
+				29B4CEC61CDA3B0A63A369E8 /* TaskDetailView.swift in Sources */,
+				2154F1CB94D62E8079BD5B7D /* TaskListChrome.swift in Sources */,
+				8D650D983357FC4893E8BC2D /* TaskListRows.swift in Sources */,
+				E9148D3C9F5EE808D8FE2A85 /* TaskRowView.swift in Sources */,
+				CA89C52E8BB37E400BCD182A /* TaskUIHelpers.swift in Sources */,
+				2E68F5C29537F7F57023192A /* TasksListView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EE89789A8D94B8D2FD2A29A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2EE6468A658EBFE7B7742F09 /* ScreenshotsUITests.swift in Sources */,
+				0A83F2F2ECF61BCBC916A427 /* SmokeUITests.swift in Sources */,
+				8F5D4C0025E1CEE1B2BEE8E6 /* SnapshotHelper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		996BED5CC812E3387677F8B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				871B910652633C52F113FD7B /* GopeedAPIClientTests.swift in Sources */,
+				73FA8FEED25F52BB4A660772 /* GopeedModelsTests.swift in Sources */,
+				1F091A14027E0933F4C8810E /* ServerProfileStoreAndSessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		20DA3EE75ABA0C61AB02F773 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0F7E663D26021A014C285E8 /* GopeedRemote */;
+			targetProxy = 1CA6BB52FEF3CE8B11A75737 /* PBXContainerItemProxy */;
+		};
+		AE694C80000B5FC0BFC937AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0F7E663D26021A014C285E8 /* GopeedRemote */;
+			targetProxy = C518C4B06F313C70F1DA2F17 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2162D24FB98A5CF1C4EA702E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GopeedRemote.app/GopeedRemote";
+			};
+			name = Debug;
+		};
+		23C2D45F0030BB246F3E7EF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Gopeed Remote";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote";
+				PRODUCT_NAME = GopeedRemote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		24D56028D0543D710AF08680 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		25DFB13A3CDA9506597C66F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GopeedRemote.app/GopeedRemote";
+			};
+			name = Release;
+		};
+		2DF50DFEAC965115EDFF0CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GopeedRemote;
+			};
+			name = Release;
+		};
+		93D1C16616B9624E7FF93A29 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GopeedRemote;
+			};
+			name = Debug;
+		};
+		9CF16988B65CEB6AD4B09470 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D6D286DE3A367DBCA9A47E48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YOUR_TEAM_ID;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Gopeed Remote";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cz.peelco.gopeed-remote";
+				PRODUCT_NAME = GopeedRemote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		90AB8850B25967A9E651E037 /* Build configuration list for PBXNativeTarget "GopeedRemoteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2162D24FB98A5CF1C4EA702E /* Debug */,
+				25DFB13A3CDA9506597C66F8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ABB3AD9F4D78CCCC0F2BF685 /* Build configuration list for PBXNativeTarget "GopeedRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6D286DE3A367DBCA9A47E48 /* Debug */,
+				23C2D45F0030BB246F3E7EF3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AE8E9FC527AC1237285B1558 /* Build configuration list for PBXNativeTarget "GopeedRemoteUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93D1C16616B9624E7FF93A29 /* Debug */,
+				2DF50DFEAC965115EDFF0CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB5A6A82AF57B58852A60FFA /* Build configuration list for PBXProject "GopeedRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9CF16988B65CEB6AD4B09470 /* Debug */,
+				24D56028D0543D710AF08680 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 53BE38CDB6E1BAAC50B2C157 /* Project object */;
+}

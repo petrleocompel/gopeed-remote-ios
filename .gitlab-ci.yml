@@ -1,0 +1,66 @@
+# Peelco iOS GitLab CI for Gopeed Remote
+# Runner tag: macos. Set CI variables: APP_IDENTIFIER, APPLE_TEAM_ID,
+# APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY (base64).
+
+stages:
+  - validate
+  - build
+  - distribute
+
+variables:
+  LC_ALL: "en_US.UTF-8"
+  LANG: "en_US.UTF-8"
+  APP_IDENTIFIER: "cz.peelco.gopeed-remote"
+  FASTLANE_RUN_XCODEGEN: "1"
+
+default:
+  tags:
+    - macos
+  before_script:
+    - export VERSION_CODE=$CI_PIPELINE_IID && echo "VERSION_CODE=$VERSION_CODE"
+    - xcodegen --spec project.yml
+    - bundle install --path vendor/bundle
+
+ios_validate:
+  stage: validate
+  script:
+    - bundle exec fastlane dev
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  artifacts:
+    when: always
+    paths:
+      - build/dev
+      - fastlane/report.xml
+      - fastlane/test_output
+      - DerivedData/Logs/Test
+    expire_in: 3 days
+
+ios_internal_release:
+  stage: distribute
+  script:
+    - bundle exec fastlane internal
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  artifacts:
+    when: always
+    paths:
+      - build/internal
+      - fastlane/report.xml
+      - fastlane/test_output
+    expire_in: 7 days
+
+ios_testflight_release:
+  stage: distribute
+  script:
+    - bundle exec fastlane testflight
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  artifacts:
+    when: always
+    paths:
+      - build/prod
+      - fastlane/report.xml
+      - fastlane/test_output
+    expire_in: 14 days

@@ -1,0 +1,11 @@
+Gopeed Remote is a native iOS and iPadOS remote controller for your self-hosted Gopeed download manager.
+
+Connect securely with your server host URL and API key (stored in the iOS Keychain) to monitor speeds, add HTTP or BitTorrent tasks, pause and resume downloads, manage extensions, and adjust server configuration from anywhere on your network.
+
+Key features:
+• Sign in with any self-hosted Gopeed server URL and API key, with multi-server switching
+• Designed for both iPhone and iPad with adaptive split-view navigation
+• Real-time progress, speed, ETA, and BitTorrent peer/seeder statistics
+• Resolve URLs and select individual files before creating tasks, or add URLs in batch
+• Manage installed Gopeed extensions, updates, and settings
+• Configure server download directory, concurrency, proxy, archive extraction, and automation

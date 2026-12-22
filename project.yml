@@ -1,0 +1,80 @@
+# XcodeGen project — regenerate with `xcodegen --spec project.yml`
+# Commit both this file and the generated GopeedRemote.xcodeproj.
+name: GopeedRemote
+options:
+  bundleIdPrefix: cz.peelco
+  createIntermediateGroups: true
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  GopeedRemote:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - App
+      - Domain
+      - Networking
+      - Features
+      - path: Resources
+        buildPhase: resources
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+        PRODUCT_BUNDLE_IDENTIFIER: cz.peelco.gopeed-remote
+        PRODUCT_NAME: GopeedRemote
+        INFOPLIST_KEY_CFBundleDisplayName: "Gopeed Remote"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_FILE: Resources/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+    scheme:
+      testTargets:
+        - GopeedRemoteTests
+        - GopeedRemoteUITests
+      gatherCoverageData: true
+  GopeedRemoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - GopeedRemoteTests
+    dependencies:
+      - target: GopeedRemote
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: cz.peelco.gopeed-remote.tests
+  GopeedRemoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - UITests
+    dependencies:
+      - target: GopeedRemote
+    settings:
+      base:
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+        PRODUCT_BUNDLE_IDENTIFIER: cz.peelco.gopeed-remote.uitests
+        TEST_TARGET_NAME: GopeedRemote
+        GENERATE_INFOPLIST_FILE: YES
